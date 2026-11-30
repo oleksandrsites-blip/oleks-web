@@ -400,7 +400,8 @@ main>section,.ftr{transition:opacity .6s}
   .bento{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
     margin:56px calc(var(--pad)*-1) 0;padding:0 var(--pad);scroll-padding-left:var(--pad);border-top:0}
   .bento::-webkit-scrollbar{display:none}
-  .case{flex:0 0 84%;scroll-snap-align:start}
+  .case{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .bento::after{content:"";flex:0 0 calc(16% - 14px)}   /* щоб остання картка теж ставала до лівого краю */
   .case .shot{margin-bottom:16px}
   .wl{display:block;margin-top:0}
   .wprev{display:none}

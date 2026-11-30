@@ -134,6 +134,8 @@ function layoutThread(){
   svg.setAttribute('height', doc.scrollHeight);
 
   const c = abs(cur), k1 = abs($('kw1')), f = abs(isMob() ? document.querySelector('.wi .shot') : $('featShot')), k2 = abs($('kw2'));
+  // мобілка: рамка тримається місця активної картки, а не першої роботи, яку вже могли свайпнути
+  if(isMob()){ const sl = document.querySelector('.bento').scrollLeft; f.l += sl; f.r += sl; }
   const pad = parseFloat(getComputedStyle(doc).getPropertyValue('--pad')) || 48;
   const g = Math.max(6, pad/2);                       // «жолоб» біля лівого краю
   const R = isMob() ? 14 : 18;
