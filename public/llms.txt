@@ -28,7 +28,7 @@
 - [EcoMind System](https://petrivska.com) — сайт бізнес-коуча, запис на консультацію, заявки в Telegram
 - [VN Detail](https://vndetail.com) — детейлінг-студія: оцінка авто за фото, адмінка для власника, заявки в Telegram
 - [Техкарта](https://tekhkarta.pages.dev) — сайт бренд-шефа, відкриття закладів під ключ
-- [Happy Finance](https://happy-finance-site.netlify.app) — бухгалтерський супровід
+- [Happy Finance](https://happy-finance-q1v.pages.dev) — бухгалтерський супровід
 - [Krona Hills](https://korona-hills.netlify.app) — лендинг житлового комплексу
 
 ## Відгуки
