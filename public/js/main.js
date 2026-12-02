@@ -57,56 +57,47 @@ async function runIntro(){
   const first = segs[0];
   first.textContent = '';
   first.innerHTML = '<span class="grow mono" id="grow"><span class="pre" id="gPre">Від&nbsp;</span><span id="gTxt"></span>'
-    + '<span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="gDim"></b></span></span>';
+    + '<span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>';
   const grow = $('grow'), gTxt = $('gTxt'), gPre = $('gPre');
   gTxt.after(cur);
   const small = 20 / parseFloat(getComputedStyle(h1).fontSize);
   grow.style.transform = `scale(${small})`;
 
   // 1. текст (курсор уже блимав, поки вантажились шрифти — стартуємо одразу)
-  await sleep(120);
-  await type(gTxt, 'ідея', 70);
-  await sleep(160); if(skipped) return;
+  await sleep(80);
+  await type(gTxt, 'ідеї', 50);
+  await sleep(80); if(skipped) return;
 
-  // 2. шрифт: моно → Unbounded, виростає з фокусом, рамка Figma
+  // 2. шрифт: моно → Unbounded, виростає з фокусом, рамка Figma, + «Від»
   grow.classList.remove('mono');
   grow.style.filter = 'blur(8px)';
   grow.getBoundingClientRect();
   grow.classList.add('growing');
   grow.style.transform = 'scale(1)';
   grow.style.filter = 'blur(0)';
-  setTimeout(() => grow.classList.add('sel-on'), 260);
-  await sleep(760); if(skipped) return;
-  const r = grow.getBoundingClientRect();
-  $('gDim').textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
-  grow.classList.add('dim-on');
-  await sleep(380); if(skipped) return;
-
-  // правка: ідея → ідеї, + «Від»
-  gTxt.textContent = 'іде'; await sleep(110);
-  gTxt.textContent = 'ідеї'; await sleep(150);
+  setTimeout(() => grow.classList.add('sel-on'), 150);
+  await sleep(460); if(skipped) return;
   gPre.classList.add('in');
-  $('gDim').textContent = '';
-  await sleep(520); if(skipped) return;
-  grow.classList.remove('sel-on','dim-on');
+  await sleep(240); if(skipped) return;
+  grow.classList.remove('sel-on');
 
   // решта заголовка — швидко
   for(let i = 1; i < segs.length; i++){
-    if(segs[i].parentNode !== segs[i-1].parentNode) await sleep(70);
+    if(segs[i].parentNode !== segs[i-1].parentNode) await sleep(50);
     segs[i].after(cur);
-    await type(segs[i], segs[i].dataset.t, 26);
+    await type(segs[i], segs[i].dataset.t, 18);
     if(skipped) return;
   }
 
   // 3. колір: заливка проходить по «продає»
   const lime = h1.querySelector('.tolime');
   lime.classList.add('sweep');
-  setTimeout(() => { lime.classList.remove('tolime'); lime.classList.add('lime'); }, 260);
+  setTimeout(() => { lime.classList.remove('tolime'); lime.classList.add('lime'); }, 210);
 
   // 4. сітка: лінія прокреслюється, сіріє, з-під неї — решта
-  await sleep(180); if(skipped) return;
+  await sleep(140); if(skipped) return;
   foot.classList.add('on');
-  await sleep(520); if(skipped) return;
+  await sleep(380); if(skipped) return;
   foot.classList.add('done');
   $('hdr').classList.add('on');
   document.querySelectorAll('[data-r]').forEach(el => el.classList.add('on'));

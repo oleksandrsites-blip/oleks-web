@@ -82,22 +82,18 @@ body.intro main>section:not(.hero),body.intro .ftr{opacity:0;transition:none}
 main>section,.ftr{transition:opacity .6s}
 .grow{position:relative;display:inline-block;white-space:nowrap;transform-origin:0 80%;will-change:transform,filter}
 .grow.mono{font-family:var(--f-mono);font-weight:400;letter-spacing:0;color:var(--muted)}
-.grow.growing{transition:transform .8s var(--ease),filter .8s var(--ease)}
-.grow .pre{display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;transition:max-width .5s var(--ease)}
+.grow.growing{transition:transform .6s var(--ease),filter .6s var(--ease)}
+.grow .pre{display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;transition:max-width .35s var(--ease)}
 .grow .pre.in{max-width:4em}
 /* рамка «виділеного об'єкта», як у Figma */
 .sel{position:absolute;inset:-.06em -.1em -.04em -.08em;border:1px solid var(--lime);opacity:0;transition:opacity .25s;pointer-events:none}
 .sel i{position:absolute;width:8px;height:8px;background:var(--bg);border:1px solid var(--lime)}
 .sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}
 .sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
-.sel b{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,4px);padding:3px 8px;border-radius:5px;background:var(--lime);color:var(--ink);
-  font-family:var(--f-mono);font-weight:500;font-size:13px;letter-spacing:0;line-height:1.4;white-space:nowrap;opacity:0;transition:opacity .25s,transform .3s var(--out)}
-.sel b:empty{display:none}
 .grow.sel-on .sel{opacity:1}
-.grow.dim-on .sel b{opacity:1;transform:translate(-50%,0)}
 /* колір: лаймова заливка проходить по слову */
 .hs{position:relative}
-.hs.sweep::after{content:"";position:absolute;left:-.04em;right:-.04em;top:.12em;bottom:.02em;background:var(--lime);animation:sweep .55s var(--ease) both}
+.hs.sweep::after{content:"";position:absolute;left:-.04em;right:-.04em;top:.12em;bottom:.02em;background:var(--lime);animation:sweep .45s var(--ease) both}
 @keyframes sweep{0%{transform:scaleX(0);transform-origin:left}48%{transform:scaleX(1);transform-origin:left}52%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
 /* ================= reveal ================= */
@@ -111,7 +107,7 @@ main>section,.ftr{transition:opacity .6s}
 .hero{position:relative;min-height:100svh;padding-top:120px;padding-bottom:44px;display:flex;flex-direction:column;justify-content:flex-end}
 .line{display:block;white-space:nowrap}
 .foot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;margin-top:48px;padding-top:28px}
-.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease),background .6s}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease),background .6s}
 .foot.on::before{transform:scaleX(1)}
 .foot.done::before{background:var(--line)}
 .sub{max-width:480px;font-size:18px;line-height:1.55;color:var(--text2)}
