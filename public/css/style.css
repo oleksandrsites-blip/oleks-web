@@ -50,7 +50,7 @@ img,video{display:block;max-width:100%}
 .lime{color:var(--lime)}
 #kw1,#kw2{white-space:nowrap}
 .ghost{visibility:hidden}
-/* курсор-заглушка до старту інтро — розміром як моно-«ідея» */
+/* курсор-заглушка до старту інтро (поки вантажаться шрифти) */
 .h1 .line>.cur:only-child{font-size:20px}
 
 /* ================= кнопки ================= */
@@ -77,20 +77,14 @@ img,video{display:block;max-width:100%}
 .ig{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:-18px;border:1px solid var(--line);border-radius:50%;color:var(--text2);transition:border-color .2s,color .2s}
 .nav .ig:hover{border-color:var(--muted);color:var(--text)}
 
-/* ================= інтро: збирання на місці ================= */
+/* ================= інтро: рядки з-під маски ================= */
 body.intro main>section:not(.hero),body.intro .ftr{opacity:0;transition:none}
 main>section,.ftr{transition:opacity .6s}
-.grow{position:relative;display:inline-block;white-space:nowrap;transform-origin:0 80%;will-change:transform,filter}
-.grow.mono{font-family:var(--f-mono);font-weight:400;letter-spacing:0;color:var(--muted)}
-.grow.growing{transition:transform .6s var(--ease),filter .6s var(--ease)}
-.grow .pre{display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;transition:max-width .35s var(--ease)}
-.grow .pre.in{max-width:4em}
-/* рамка «виділеного об'єкта», як у Figma */
-.sel{position:absolute;inset:-.06em -.1em -.04em -.08em;border:1px solid var(--lime);opacity:0;transition:opacity .25s;pointer-events:none}
-.sel i{position:absolute;width:8px;height:8px;background:var(--bg);border:1px solid var(--lime)}
-.sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}
-.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
-.grow.sel-on .sel{opacity:1}
+.rise .line{clip-path:inset(-.3em -.4em -.14em -.1em)}
+.rise .li{display:inline-block;transform:translateY(118%) skewY(5deg);transform-origin:0 0;transition:transform .85s var(--out)}
+.rise.rise-on .li{transform:none}
+.rise .line:nth-child(2) .li{transition-delay:.07s}
+.rise .line:nth-child(3) .li{transition-delay:.14s}
 /* колір: лаймова заливка проходить по слову */
 .hs{position:relative}
 .hs.sweep::after{content:"";position:absolute;left:-.04em;right:-.04em;top:.12em;bottom:.02em;background:var(--lime);animation:sweep .45s var(--ease) both}

@@ -13,23 +13,21 @@ const LINES = () => isMob()
   : [[{t:'Від ідеї'}],[{t:'до сайту, який'}],[{t:'продає',lime:1}]];
 
 const cur = document.createElement('span'); cur.className = 'cur';
-let segs = [], skipped = false, done = false;
+let skipped = false, done = false;
 const sleep = ms => skipped ? Promise.resolve() : wait(ms);
-const ZW = '​';
 
-function buildH1(full){
-  [...h1.children].forEach(c => { if(!c.classList.contains('vh')) c.remove(); }); segs = [];
+function buildH1(){
+  [...h1.children].forEach(c => c.remove());   // прихований дубль не потрібен: є aria-label
   LINES().forEach(line => {
     const l = document.createElement('span'); l.className = 'line';
     line.forEach(s => {
       const sp = document.createElement('span');
-      sp.className = 'hs' + (s.lime ? (full ? ' lime' : ' tolime') : '');
-      sp.dataset.t = s.t; sp.textContent = full ? s.t : ZW;
-      l.appendChild(sp); segs.push(sp);
+      sp.className = 'hs' + (s.lime ? ' lime' : '');
+      sp.textContent = s.t; l.appendChild(sp);
     });
     h1.appendChild(l);
   });
-  if(full){ segs[segs.length-1].after(cur); h1.querySelector('.vh')?.remove(); }   // текст уже видимий — прихований дубль не потрібен
+  h1.lastChild.appendChild(cur);
 }
 
 function showRest(){
@@ -42,75 +40,36 @@ function showRest(){
 function finish(){
   if(done) return;
   skipped = true; done = true;
-  buildH1(true); showRest();
+  buildH1(); showRest();
   layoutThread(); onScroll();
 }
 
-async function type(el, text, ms){
-  for(const ch of text){ if(skipped) return; el.textContent = el.textContent.replace(ZW,'') + ch; await sleep(ms); }
-}
-
+/* рядки виїжджають з-під маски → лаймова заливка по «продає» → лінія → решта */
 async function runIntro(){
   document.body.classList.add('intro');
-  buildH1(false);
-  // перший рядок — окремий «об'єкт», що росте на місці
-  const first = segs[0];
-  first.textContent = '';
-  first.innerHTML = '<span class="grow mono" id="grow"><span class="pre" id="gPre">Від&nbsp;</span><span id="gTxt"></span>'
-    + '<span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>';
-  const grow = $('grow'), gTxt = $('gTxt'), gPre = $('gPre');
-  gTxt.after(cur);
-  const small = 20 / parseFloat(getComputedStyle(h1).fontSize);
-  grow.style.transform = `scale(${small})`;
+  buildH1();
+  h1.querySelectorAll('.line').forEach(l => {
+    const w = document.createElement('span'); w.className = 'li';
+    w.append(...l.childNodes); l.appendChild(w);
+  });
+  const lime = h1.querySelector('.hs.lime');
+  lime.classList.remove('lime');
+  h1.classList.add('rise');
+  h1.getBoundingClientRect();
+  h1.classList.add('rise-on');
 
-  // 1. текст (курсор уже блимав, поки вантажились шрифти — стартуємо одразу)
-  await sleep(80);
-  await type(gTxt, 'ідеї', 50);
-  await sleep(80); if(skipped) return;
-
-  // 2. шрифт: моно → Unbounded, виростає з фокусом, рамка Figma, + «Від»
-  grow.classList.remove('mono');
-  grow.style.filter = 'blur(8px)';
-  grow.getBoundingClientRect();
-  grow.classList.add('growing');
-  grow.style.transform = 'scale(1)';
-  grow.style.filter = 'blur(0)';
-  setTimeout(() => grow.classList.add('sel-on'), 150);
-  await sleep(460); if(skipped) return;
-  gPre.classList.add('in');
-  await sleep(240); if(skipped) return;
-  grow.classList.remove('sel-on');
-
-  // решта заголовка — швидко
-  for(let i = 1; i < segs.length; i++){
-    if(segs[i].parentNode !== segs[i-1].parentNode) await sleep(50);
-    segs[i].after(cur);
-    await type(segs[i], segs[i].dataset.t, 18);
-    if(skipped) return;
-  }
-
-  // 3. колір: заливка проходить по «продає»
-  const lime = h1.querySelector('.tolime');
-  lime.classList.add('sweep');
-  setTimeout(() => { lime.classList.remove('tolime'); lime.classList.add('lime'); }, 210);
-
-  // 4. сітка: лінія прокреслюється, сіріє, з-під неї — решта
-  await sleep(140); if(skipped) return;
+  await sleep(300); if(skipped) return;
   foot.classList.add('on');
-  await sleep(380); if(skipped) return;
-  foot.classList.add('done');
-  $('hdr').classList.add('on');
-  document.querySelectorAll('[data-r]').forEach(el => el.classList.add('on'));
-
-  document.body.classList.remove('intro');
+  await sleep(240); if(skipped) return;
+  lime.classList.add('sweep');
+  setTimeout(() => lime.classList.add('lime'), 200);
+  await sleep(260); if(skipped) return;
+  showRest();
   done = true;
-  // прибираємо службову розмітку, лишаємо чистий заголовок
-  setTimeout(() => { if(!skipped){ buildH1(true); layoutThread(); onScroll(); } }, 700);
   layoutThread(); onScroll();
+  // прибираємо службову розмітку, лишаємо чистий заголовок
+  setTimeout(() => { if(!skipped){ h1.classList.remove('rise','rise-on'); buildH1(); layoutThread(); } }, 900);
 }
-
-/* пропуск інтро: будь-яка взаємодія */
-['wheel','touchmove','keydown','pointerdown'].forEach(e => addEventListener(e, () => { if(!done) finish(); }, {passive:true}));
 
 /* ================= НИТКА ================= */
 const svg = $('thread'), path = $('path'), path2 = $('path2');
@@ -332,9 +291,9 @@ form.phone.addEventListener('input', e => {
 /* ================= старт ================= */
 if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0,0);
-// не тримаємо порожній екран: якщо шрифти не встигли за ~1 с — одразу готовий перший екран
+// не тримаємо порожній екран: якщо шрифти не встигли за ~0,7 с — одразу готовий перший екран
 if(reduce) finish();
-else Promise.race([document.fonts.ready.then(() => 'ok'), wait(1000).then(() => 'slow')])
+else Promise.race([document.fonts.ready.then(() => 'ok'), wait(700).then(() => 'slow')])
   .then(r => r === 'ok' ? runIntro() : finish());
 
 /* ================= HERO: сітка фону ледь вигинається під курсором (тільки десктоп з мишкою) ================= */
