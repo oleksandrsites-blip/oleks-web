@@ -94,6 +94,11 @@
 .mk-adm i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(198,244,50,.1);color:var(--lime)}
 .mk-adm div:last-child b{color:var(--lime)}
 
+/* бухгалтер: підсумок калькулятора */
+.mk-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 4px;border-top:1px solid var(--line)}
+.mk-sum span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.mk-sum b{font-family:var(--f-head);font-size:22px;font-weight:600;color:var(--lime);white-space:nowrap}
+
 /* ================= mobile ================= */
 @media (max-width:900px){
   .n-pain{grid-template-columns:1fr;gap:32px}
@@ -106,6 +111,8 @@
   .n-h1{font-size:10.3vw;line-height:1.08}
   .n-h1-long{font-size:8.2vw}   /* довші рядки (коуч): 4 рядки, курсор не відривається */
   .n-h1-long .line:first-child,.n-h1-long .line:last-child{white-space:nowrap}
+  .n-h1-long.n-h1-xl .line:first-child{white-space:normal}  /* «Сайт для / бухгалтера,» на два рядки */
+  .mk-sum b{font-size:18px}
   .n-eyebrow{margin-bottom:20px;font-size:12px}
   .n-pain{padding-top:12vh;padding-bottom:8vh}
   .n-pain .h2,.n-what .h2{font-size:28px}
