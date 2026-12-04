@@ -4,6 +4,8 @@
 .n-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .n-eyebrow i{width:4px;height:4px;border-radius:50%;background:var(--lime)}
 .n-h1{font-size:clamp(40px,6.8vw,104px);line-height:1.02}
+.n-h1-xl{font-size:clamp(36px,5.6vw,86px)}           /* довгий перший рядок («Сайт для бухгалтера,»): 3 рядки, як на інших нішах */
+.n-h1-xl .line:first-child{white-space:nowrap}
 .n-h1 .line{white-space:normal}
 #hLime{color:var(--lime)}
 /* hero не на весь екран: заголовок одразу під шапкою, без порожнечі зверху */
