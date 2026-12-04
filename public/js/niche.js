@@ -86,6 +86,21 @@
     });
   }
 
+  /* відео-відгук: тихо грає в кадрі, по кліку зі звуком */
+  const vid = $('review'), nv = $('noteVid');
+  if(vid && nv){
+    new IntersectionObserver(([e]) => {
+      if(e.isIntersecting){ if(vid.paused) vid.play().catch(()=>{}); }
+      else if(!vid.muted) vid.pause();
+    }, {threshold:.4}).observe(nv);
+    nv.addEventListener('click', () => {
+      if(vid.muted){ vid.muted = false; vid.loop = false; vid.currentTime = 0; vid.play(); nv.classList.add('playing'); nv.setAttribute('aria-label','Пауза'); }
+      else if(vid.paused){ vid.play(); nv.classList.add('playing'); }
+      else { vid.pause(); nv.classList.remove('playing'); }
+    });
+    vid.addEventListener('ended', () => { vid.muted = true; vid.loop = true; vid.play(); nv.classList.remove('playing'); nv.setAttribute('aria-label','Увімкнути відгук зі звуком'); });
+  }
+
   /* скрол-поява карток */
   const sr = document.querySelectorAll('.sr');
   if(reduce || !('IntersectionObserver' in window)) sr.forEach(el => el.classList.add('in'));

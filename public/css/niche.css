@@ -142,6 +142,10 @@
 .n-quote figcaption span{display:grid;font-size:14px;color:var(--muted)}
 .n-quote figcaption b{font-size:16px;color:var(--text);font-weight:600}
 .n-case .go{margin-top:24px}
+/* відгук з відео-кружечком */
+.n-quote-v{display:flex;align-items:center;gap:20px}
+.n-quote-v .note-vid{width:112px;height:112px}
+.n-quote-v figcaption{margin-top:12px}
 
 /* ================= ціна ================= */
 .n-price{padding-top:10vh;padding-bottom:6vh}
@@ -172,6 +176,8 @@
   .n-case-g{margin-top:32px;gap:28px}
   .n-done li{font-size:16px}
   .n-quote p{font-size:17px}
+  .n-quote-v{align-items:flex-start;gap:16px}
+  .n-quote-v .note-vid{width:84px;height:84px}
   .n-price{padding-top:8vh}
   .n-price-g{margin-top:32px}
   .n-pcard,.n-adds{padding:26px 20px 24px;border-radius:20px}
