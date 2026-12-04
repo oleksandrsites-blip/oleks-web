@@ -6,6 +6,8 @@
 .n-h1{font-size:clamp(40px,6.8vw,104px);line-height:1.02}
 .n-h1 .line{white-space:normal}
 #hLime{color:var(--lime)}
+/* hero не на весь екран: заголовок одразу під шапкою, без порожнечі зверху */
+.n-hero{min-height:auto;justify-content:flex-start;padding-top:clamp(132px,17vh,180px);padding-bottom:56px}
 
 /* ================= скрол-поява ================= */
 .sr{opacity:0;transform:translateY(22px);transition:opacity .7s var(--out),transform .8s var(--out)}
