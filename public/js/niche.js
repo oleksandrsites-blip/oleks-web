@@ -11,6 +11,7 @@
   const TG_TEXT = {
     header: `Привіт, Олександре! Хочу обговорити сайт для ${NICHE}.`,
     hero:   `Привіт! Хочу безкоштовний прототип сайту для ${NICHE}. Наш Instagram: `,
+    price:  `Привіт! Хочу дізнатися точну ціну сайту для ${NICHE}. Наш Instagram: `,
     final:  `Привіт! Хочу сайт для ${NICHE}. Коротко про нас: `
   };
   document.querySelectorAll('a[data-tg]').forEach(a => {
@@ -35,6 +36,13 @@
   }
   if(reduce){ h1.classList.remove('rise'); show(); }
   else Promise.race([document.fonts.ready, wait(700)]).then(intro);
+
+  /* процес: етапи по черзі */
+  const flow = $('flow');
+  if(flow){
+    if(reduce) flow.classList.add('in');
+    else new IntersectionObserver(([e], o) => { if(e.isIntersecting){ flow.classList.add('in'); o.disconnect(); } }, {threshold:.25}).observe(flow);
+  }
 
   /* скрол-поява карток */
   const sr = document.querySelectorAll('.sr');
