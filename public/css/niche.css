@@ -157,3 +157,7 @@
   .n-adds li{font-size:15px}
   .n-pcard .btn{padding:0 14px;font-size:15px;white-space:nowrap}
 }
+
+/* ================= питання ================= */
+.n-faq{padding-top:12vh}
+@media (max-width:700px){.n-faq{padding-top:8vh}}
