@@ -2,4 +2,18 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# AI-пошук (ChatGPT, Claude, Perplexity)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+# Навчання моделей: дозволено свідомо, сайт — це реклама
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
 Sitemap: https://oleksweb.com/sitemap.xml
