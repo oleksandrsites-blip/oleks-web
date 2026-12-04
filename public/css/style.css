@@ -198,6 +198,8 @@ main>section,.ftr{transition:opacity .6s}
 .wp-info .desc{margin-top:0;transition:opacity .25s}
 .wp-info .go{margin-top:2px;white-space:nowrap;transition:opacity .25s,color .2s,border-color .2s}
 .wp-info.swap .desc,.wp-info.swap .go{opacity:0}
+.case-more{color:var(--lime);border-bottom:1px solid rgba(198,244,50,.35);white-space:nowrap;transition:border-color .2s}
+.case-more:hover{border-color:var(--lime)}
 .dots{display:none}
 
 /* ================= як працюю ================= */

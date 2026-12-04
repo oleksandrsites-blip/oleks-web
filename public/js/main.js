@@ -421,7 +421,7 @@ else Promise.race([document.fonts.ready.then(() => 'ok'), wait(700).then(() => '
     shot.href = go.href = w.dataset.url;
     host.textContent = w.dataset.host;
     info.classList.add('swap'); clearTimeout(swapT);
-    swapT = setTimeout(() => { desc.textContent = w.querySelector('.desc').textContent; go.innerHTML = w.dataset.host + ' ' + ARR; info.classList.remove('swap'); }, 220);
+    swapT = setTimeout(() => { desc.innerHTML = w.querySelector('.desc').innerHTML; go.innerHTML = w.dataset.host + ' ' + ARR; info.classList.remove('swap'); }, 220);
     cur = i;
   }
   wis.forEach((w, i) => w.querySelector('.wi-head').addEventListener('click', () => { if(!isMob()) show(i); }));

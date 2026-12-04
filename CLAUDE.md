@@ -32,6 +32,11 @@ Hero → Роботи `#work` (список + велике прев'ю, пере
 - Google Business Profile створено й підтверджено; фото на перевірці; запити на відгуки Валентині й VN — Олександр надішле сам пізніше.
 - Аватар для Freelancehunt: `docs/mockups/oleksandr-avatar-1000.jpg` (docs/mockups не в git).
 
+## SEO-етап (05.12.2026)
+- Нішеві сторінки: /detailing/, /coach/, /accounting/ (спільні `css/niche.css`, `js/niche.js`, зараз niche.css `v=20261205b`). Стаття: /blog/skilky-koshtuye-sait/ (стилі `.art` у niche.css).
+- Розмітка: Person `#person` → ProfessionalService `#org`; на нішах provider = `#org`, FAQPage. Без адреси й міста.
+- Стратегія, контент-план і метрики: `docs/seo/strategy.md`.
+
 ## Далі
 - **4.12.2026:** перевірити індексацію в Search Console; почати окрему сторінку «Сайт для детейлінг-студії» (SEO-ніша, кейс VN Detail).
 - Розібратися з LCP ~5 с у Web Analytics.
