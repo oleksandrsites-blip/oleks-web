@@ -38,7 +38,7 @@ Hero → Роботи `#work` (список + велике прев'ю, пере
 - Стратегія, контент-план і метрики: `docs/seo/strategy.md`.
 
 ## Далі
-- Олександр (акаунти): Bing Webmaster (імпорт з GSC), індексування /coach/, /accounting/, /blog/skilky-koshtuye-sait/, скріни Cloudflare AI Crawl Control + Security → Settings, профілі Freelancehunt і LinkedIn (`docs/seo/profiles.md`).
+- Зроблено 05.12: Bing Webmaster (імпорт з GSC), індексування нових сторінок, Cloudflare — усі AI-боти й пошук дозволені, Bot Fight Mode вимкнено. Лишилось: LinkedIn (`docs/seo/profiles.md`).
 - **15.12.2026:** LCP у Cloudflare Web Analytics після фіксу анімації; індексація нових сторінок.
 - Контент-план — 2 статті на місяць (`docs/seo/strategy.md`), наступна: «Лендинг чи багатосторінковий сайт».
 - Публікація в GBP раз на 1–2 тижні; середина січня 2027 — метрики Search Console.
