@@ -600,5 +600,24 @@
 <svg class="thread" id="thread" aria-hidden="true"><path id="path"/><path id="path2"/></svg>
 
 <script src="js/main.js?v=20261205b"></script>
+<!-- BEGIN PLERDY CODE (вантажиться після load, щоб не гальмувати перший екран) -->
+<script data-plerdy_code='1'>
+(function(w,d){
+  function go(){
+    if(w.__plerdyCode)return;
+    w.__plerdyCode=1;
+    w._protocol=w.location.protocol=="https:"?"https://":"http://";
+    w._site_hash_code="c2d749ff7013389307a746eb40f3e236";
+    w._suid=84505;
+    var s=d.createElement("script");
+    s.async=true;
+    s.referrerPolicy="strict-origin-when-cross-origin";
+    s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.random();
+    d.head.appendChild(s);
+  }
+  if(d.readyState==="complete")go(); else w.addEventListener("load",go);
+})(window,document);
+</script>
+<!-- END PLERDY CODE -->
 </body>
 </html>
