@@ -249,7 +249,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="css/style.css?v=20261205b">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
 </head>
 <body class="intro">
 
@@ -430,75 +430,18 @@
       <h2 class="h2">Скільки коштує</h2>
     </div>
 
-    <div class="calc" data-type="landing">
-      <div class="calc-opts">
-        <p class="c-label">Що потрібно?</p>
-        <div class="seg" role="radiogroup" aria-label="Тип сайту">
-          <button class="opt on" type="button" role="radio" aria-checked="true" data-type="landing">
-            <span class="dot"></span><b>Лендинг</b>
-            <span class="o-d">Одна сторінка, яка веде до заявки. Для послуги, акції чи запуску.</span>
-          </button>
-          <button class="opt" type="button" role="radio" aria-checked="false" data-type="multi">
-            <span class="dot"></span><b>Багатосторінковий сайт або каталог</b>
-            <span class="o-d">Окремі сторінки під послуги, ціни, кейси або вітрина товарів. Для компанії з кількома напрямками.</span>
-          </button>
-          <button class="opt" type="button" role="radio" aria-checked="false" data-type="complex">
-            <span class="dot"></span><b>Складний проєкт</b>
-            <span class="o-d">Квізи, калькулятори вартості, онлайн-бронювання, інтеграція з CRM та оплатою.</span>
-          </button>
-          <button class="opt" type="button" role="radio" aria-checked="false" data-type="shop">
-            <span class="dot"></span><b>Інтернет-магазин</b>
-            <span class="o-d">Каталог, кошик, онлайн-оплата і Нова Пошта. Товари додаєте самі через адмінку.</span>
-          </button>
-        </div>
-        <p class="c-help">Не знаєте, що обрати? <a href="https://t.me/LysOleksandr" data-tg="help" target="_blank" rel="noopener">Напишіть, чим займаєтесь, — пораджу формат і не продам зайвого<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="c-label">Додатково</p>
-        <div class="adds">
-          <button class="tog" type="button" aria-pressed="false" data-add="bot">
-            <span class="ck"></span><b>Telegram-бот</b>
-            <span class="o-d">Запис клієнтів і відповіді на типові питання</span>
-            <em>+ від 5 000 грн</em>
-          </button>
-          <button class="tog" type="button" aria-pressed="false" data-add="app">
-            <span class="ck"></span><b>Mini App у Telegram</b>
-            <span class="o-d">Каталог, запис чи замовлення прямо в Telegram</span>
-            <em>+ від 12 000 грн</em>
-          </button>
-          <button class="tog" type="button" aria-pressed="false" data-add="pay">
-            <span class="ck"></span><b>Онлайн-оплата</b>
-            <span class="o-d">Monobank, LiqPay або WayForPay</span>
-            <em data-p="+ від 3 000 грн">+ від 3 000 грн</em>
-          </button>
-          <button class="tog" type="button" aria-pressed="false" data-add="lang">
-            <span class="ck"></span><b>Ще одна мова</b>
-            <span class="o-d">Будь-яка — для клієнтів з інших країн</span>
-            <em>+ від 3 000 грн</em>
-          </button>
-        </div>
+    <div class="ps" data-type="landing">
+      <div class="ps-nav" role="radiogroup" aria-label="Тип сайту">
+        <button class="on" type="button" role="radio" aria-checked="true" data-type="landing">Лендинг</button>
+        <button type="button" role="radio" aria-checked="false" data-type="multi">Багатосторінковий</button>
+        <button type="button" role="radio" aria-checked="false" data-type="complex">Складний</button>
+        <button type="button" role="radio" aria-checked="false" data-type="shop">Магазин</button>
       </div>
-
-      <div class="calc-res" aria-live="polite">
-        <p class="c-label">Ваш сайт</p>
-        <p class="c-price"><span class="from">від</span><span id="cPrice">11 000</span><span class="uah">грн</span><span class="cur"></span></p>
-        <ul class="c-list" id="cList">
-          <li>Дизайн з нуля, без шаблонів</li>
-          <li>Структура й тексти під заявки</li>
-          <li data-t="multi">Сторінки під послуги або каталог</li>
-          <li data-t="complex">Квізи, бронювання, CRM, оплата</li>
-          <li data-t="shop">Кошик, оплата, Нова Пошта</li>
-          <li data-t="shop">Адмінка — товари додаєте самі</li>
-          <li data-t="multi complex shop">SEO — щоб знаходили в Google</li>
-          <li>Заявки в Telegram + пікселі реклами</li>
-          <li>Адаптив, домен, 2 кола правок</li>
-          <li data-a="bot">Telegram-бот під ваші задачі</li>
-          <li data-a="app">Mini App у Telegram</li>
-          <li data-a="pay">Онлайн-оплата на сайті</li>
-          <li data-a="lang">Ще одна мова сайту</li>
-        </ul>
-        <p class="c-term">Термін: <b id="cTerm">5–10 днів</b></p>
-        <a href="https://t.me/LysOleksandr" data-tg="price" target="_blank" rel="noopener" class="btn">Дізнатися точну ціну</a>
-        <p class="c-free"><span class="dot-l"></span>Прототип першого екрана — безкоштовно, до будь-якої оплати</p>
-      </div>
+      <p class="ps-price" aria-live="polite"><small>від</small><span id="cPrice">11 000</span><span class="u">грн</span><span class="cur"></span></p>
+      <p class="ps-get" id="cGet">Одна сторінка, яка перетворює відвідувача на заявку. Дизайн, тексти, домен — і заявки одразу у ваш Telegram.</p>
+      <p class="ps-meta"><span>Термін: <b id="cTerm">5–10 днів</b></span><span>Дизайн і тексти з нуля</span><span class="z">Хостинг 0 грн/міс</span></p>
+      <a href="https://t.me/LysOleksandr" data-tg="price" target="_blank" rel="noopener" class="btn">Хочу безкоштовний прототип</a>
+      <p class="ps-sub">Бот, оплата чи друга мова — додамо, якщо треба</p>
     </div>
   </section>
 
@@ -599,7 +542,7 @@
 
 <svg class="thread" id="thread" aria-hidden="true"><path id="path"/><path id="path2"/></svg>
 
-<script src="js/main.js?v=20261205b"></script>
+<script src="js/main.js?v=20261214a"></script>
 <!-- BEGIN PLERDY CODE (вантажиться після load, щоб не гальмувати перший екран) -->
 <script data-plerdy_code='1'>
 (function(w,d){

@@ -167,19 +167,20 @@ if(reduce) flow.classList.add('in');
 else new IntersectionObserver(([e], o) => { if(e.isIntersecting){ flow.classList.add('in'); o.disconnect(); } }, {threshold:.25}).observe(flow);
 
 /* ================= ЦІНИ: калькулятор ================= */
-const calc = document.querySelector('.calc'), cPrice = $('cPrice'), cTerm = $('cTerm');
+const cPrice = $('cPrice'), cTerm = $('cTerm'), cGet = $('cGet');
 const BASE = {landing:11000, multi:16000, complex:20000, shop:30000};
 const TERM = {landing:'5–10 днів', multi:'1–2 тижні', complex:'2–3 тижні', shop:'3–4 тижні'};
 const NAME = {landing:'лендинг', multi:'багатосторінковий сайт', complex:'складний проєкт', shop:'інтернет-магазин'};
-const ADD = {bot:{p:5000, n:'Telegram-бот'}, app:{p:12000, n:'Mini App у Telegram'}, pay:{p:3000, n:'онлайн-оплата'}, lang:{p:3000, n:'ще одна мова'}};
-const PAY_IN = ['complex', 'shop'];  // там оплата вже входить
+const GET = {
+  landing:'Одна сторінка, яка перетворює відвідувача на заявку. Дизайн, тексти, домен — і заявки одразу у ваш Telegram.',
+  multi:'Повноцінний сайт компанії: окрема сторінка під кожну послугу — щоб у Google знаходили вас, а не конкурентів.',
+  complex:'Сайт, який працює замість менеджера: сам рахує ціну, записує на вільний час і приймає оплату.',
+  shop:'Магазин під ключ: каталог, кошик, оплата карткою й Нова Пошта. Товари додаєте самі — без програміста.'
+};
 let cType = 'landing', shown = BASE.landing;
-const cAdd = new Set();
 const fmt = n => n.toLocaleString('uk-UA').replace(/\s/g, ' ');
-const activeAdds = () => [...cAdd].filter(k => !(k === 'pay' && PAY_IN.includes(cType)));
-const total = () => activeAdds().reduce((t, k) => t + ADD[k].p, BASE[cType]);
 function countTo(to){
-  const from = shown, t0 = performance.now(), dur = reduce ? 0 : 450;
+  const from = shown, t0 = performance.now(), dur = reduce ? 0 : 500;
   shown = to;
   (function step(t){
     const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
@@ -187,26 +188,17 @@ function countTo(to){
     if(k < 1) requestAnimationFrame(step);
   })(t0);
 }
-function updCalc(){
-  countTo(total());
-  cTerm.textContent = TERM[cType];
-  calc.dataset.type = cType;
-  const act = activeAdds();
-  document.querySelectorAll('.c-list [data-a]').forEach(li => li.classList.toggle('show', act.includes(li.dataset.a)));
-  const pay = document.querySelector('.tog[data-add=pay]'), incl = PAY_IN.includes(cType);
-  pay.classList.toggle('incl', incl); pay.disabled = incl;
-  pay.querySelector('em').textContent = incl ? 'вже входить' : pay.querySelector('em').dataset.p;
-  setTg();
-}
-document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+let getT;
+document.querySelectorAll('.ps-nav button').forEach(o => o.addEventListener('click', () => {
+  if(o.dataset.type === cType) return;
   cType = o.dataset.type;
-  document.querySelectorAll('.opt').forEach(x => { const on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-  updCalc();
-}));
-document.querySelectorAll('.tog[data-add]').forEach(t => t.addEventListener('click', () => {
-  const k = t.dataset.add, on = !cAdd.has(k);
-  on ? cAdd.add(k) : cAdd.delete(k);
-  t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); updCalc();
+  document.querySelectorAll('.ps-nav button').forEach(x => { const on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  countTo(BASE[cType]);
+  cTerm.textContent = TERM[cType];
+  clearTimeout(getT);
+  if(reduce){ cGet.textContent = GET[cType]; }
+  else { cGet.style.opacity = 0; getT = setTimeout(() => { cGet.textContent = GET[cType]; cGet.style.opacity = 1; }, 200); }
+  setTg();
 }));
 
 /* ================= TELEGRAM: готовий текст повідомлення для кожної кнопки ================= */
@@ -219,10 +211,7 @@ const TG_TEXT = {
   faq:    'Привіт! Маю питання щодо сайту: ',
   help:   'Привіт! Не знаю, який формат сайту мені потрібен. Мій бізнес: ',
   process:'Привіт! Хочу почати з безкоштовного прототипу. Мій бізнес: ',
-  price:  () => {
-    const what = [NAME[cType], ...activeAdds().map(k => ADD[k].n)].join(' + ');
-    return `Привіт! Хочу дізнатися точну ціну: ${what} (у калькуляторі від ${fmt(total())} грн). Мій бізнес: `;
-  }
+  price:  () => `Привіт! Хочу безкоштовний прототип — ${NAME[cType]} (від ${fmt(BASE[cType])} грн). Мій бізнес: `
 };
 function setTg(){
   document.querySelectorAll('a[data-tg]').forEach(a => {
